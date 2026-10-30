@@ -6,6 +6,14 @@
       {
         boot.kernelModules = [ "openvswitch" ];
 
+        environment.systemPackages = with pkgs; [
+          pigz
+        ];
+
+        systemd.services.incus.path = with pkgs; [
+          pigz
+        ];
+
         virtualisation.incus = {
           enable = true;
           package = pkgs.incus;
