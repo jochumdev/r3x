@@ -1,5 +1,14 @@
 inputs: {
 
+  nixpkgs =
+    source:
+    source
+    // builtins.fetchTree {
+      type = "tarball";
+      url = source.url;
+      narHash = source.hash;
+    };
+
   flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
   helium.inputs.utils.follows = "flake-utils";
 
