@@ -16,7 +16,6 @@
         home.packages = with pkgs; [
           spotify
           signal-desktop
-          chromium
           libreoffice
           gimp
           vlc
