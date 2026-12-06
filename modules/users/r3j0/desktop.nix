@@ -13,8 +13,7 @@
     includes = [
       r3x.development
       r3x.browser
-      r3x.proton-pass
-      r3x.proton-mail
+      r3x.mail
       r3x.games.bar
       r3x.virtualization.virt-client
       r3x.dark-theme
