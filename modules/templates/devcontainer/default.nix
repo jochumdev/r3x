@@ -8,6 +8,9 @@
     includes = [
       r3x.roles.devshell
       r3x.base.lxc-container
+      r3x.containers.docker
+      r3x.containers.nerdctl
+      r3x.containers.podman
       r3x.nix-settings
       r3x.vaultix
       r3x.services.openssh
