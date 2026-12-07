@@ -6,6 +6,7 @@
   r3x.development = {
     includes = [
       r3x.development.git
+      r3x.development.github
       r3x.development.jujutsu
       r3x.development.direnv
       r3x.development.go
