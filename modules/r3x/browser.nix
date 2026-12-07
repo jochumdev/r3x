@@ -3,7 +3,7 @@
   flake-file.inputs.helium.url = "github:vikingnope/helium-browser-nix-flake";
 
   r3x.browser = {
-    nixos =
+    provides.to-hosts.nixos =
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [

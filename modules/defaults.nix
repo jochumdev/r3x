@@ -1,8 +1,19 @@
 { den, lib, ... }:
 {
-  den.schema.user = {
-    includes = [ den._.mutual-provider ];
+  den.migrations.user-host-content.acknowledged = true;
+
+  den.schema.host = {
+    includes = [ den.batteries.mutual-provider ];
   };
+
+  den.schema.hm-host.includes = [
+    {
+      nixos = {
+        home-manager.backupFileExtension = lib.mkDefault "backup";
+        home-manager.overwriteBackup = lib.mkDefault true;
+      };
+    }
+  ];
 
   den.default = {
     settings.region = lib.mkOption {

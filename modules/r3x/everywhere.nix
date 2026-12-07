@@ -12,11 +12,6 @@
       r3x.cli-tools
     ];
 
-    nixos = {
-      home-manager.backupFileExtension = lib.mkDefault "backup";
-      home-manager.overwriteBackup = lib.mkDefault true;
-    };
-
     homeManager.home.stateVersion = lib.mkDefault "26.05";
   };
 }

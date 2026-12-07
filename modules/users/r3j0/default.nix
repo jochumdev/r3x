@@ -51,7 +51,18 @@
         };
       };
 
-    nixos =
+    user = {
+      linger = true;
+      openssh.authorizedKeys.keyFiles = [
+        ./authorized_keys
+      ];
+      extraGroups = [
+        "ssh"
+        "media"
+      ];
+    };
+
+    provides.to-hosts.nixos =
       {
         config,
         host,
@@ -68,17 +79,6 @@
       in
       lib.mkMerge [
         {
-          users.users."r3j0" = {
-            linger = true;
-            openssh.authorizedKeys.keyFiles = [
-              ./authorized_keys
-            ];
-            extraGroups = [
-              "ssh"
-              "media"
-            ];
-          };
-
           programs.ssh.enableAskPassword = false;
         }
 
