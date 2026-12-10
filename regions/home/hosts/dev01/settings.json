@@ -2,12 +2,10 @@
   "template": "devcontainer",
   "users": {
     "r3j0": {
-      "groups": []
+      "groups": ["docker"]
     },
     "r3j0-2": {
-      "groups": [
-        "wheel"
-      ]
+      "groups": ["wheel"]
     }
   }
 }
