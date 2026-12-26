@@ -1,16 +1,8 @@
-username := `whoami`
-hostname := `hostname -s`
-system := `nix-instantiate --raw --strict --eval -E builtins.currentSystem`
+# r3x framework repo — project operations (build/switch/deploy/secrets) live
+# in the consuming project repos, e.g. r3x-home.
 
-import 'just/local.just'
-import 'just/remote.just'
-import 'just/u2f.just'
+fmt *args:
+    nix fmt -- {{ args }}
 
 help:
     just -l
-
-fmt *args:
-    fmtt {{ args }}
-
-# ci test="" *args:
-#     nix-unit --expr "(import ./.).ci \"{{ system }}\" \"{{ test }}\"" {{ args }}

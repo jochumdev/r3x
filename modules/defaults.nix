@@ -30,7 +30,7 @@
 
     settings.users = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ "r3j0" ];
+      default = [ ];
       description = "List of users for this host.";
     };
 

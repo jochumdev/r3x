@@ -7,7 +7,7 @@
 {
   flake-file.inputs.nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
 
-  den.aspects.desktop = {
+  r3x.templates.desktop = {
     includes = [
       r3x.roles.desktop
       r3x.base.baremetal
@@ -34,20 +34,15 @@
         ...
       }:
       let
-        regionDir =
-          if config ? settings && config.settings ? region && config.settings.region != null then
-            config.settings.region
-          else
-            "home";
-        shortHost =
-          config.settings.hostName or (lib.removePrefix "${regionDir}-" config.networking.hostName);
-        p1 = ../../../regions + "/${regionDir}/hosts/${shortHost}/settings/facter.json";
-        p2 = ../../../regions + "/${regionDir}/hosts/${config.networking.hostName}/settings/facter.json";
+        # Host directory inside the project tree (e.g. regions/<region>/hosts/<name>),
+        # provided by the project's host glue via settings.hostDir.
+        hostDir = if config ? settings && config.settings ? hostDir then config.settings.hostDir else null;
         facterPath =
-          if builtins.pathExists p1 then
-            p1
-          else if builtins.pathExists p2 then
-            p2
+          if hostDir != null then
+            let
+              p = hostDir + "/settings/facter.json";
+            in
+            if builtins.pathExists p then p else null
           else
             null;
       in
@@ -56,7 +51,7 @@
           inputs.nixos-facter-modules.nixosModules.facter
         ];
 
-        facter.reportPath = lib.mkIf (builtins.pathExists facterPath) facterPath;
+        facter.reportPath = lib.mkIf (facterPath != null) facterPath;
 
         users.users.root.hashedPassword = "!";
         users.users.root.initialHashedPassword = lib.mkForce null;
@@ -65,20 +60,6 @@
         powerManagement.cpuFreqGovernor = "performance";
 
         boot.kernelModules = [ "kvm-amd" ];
-
-        time.timeZone = "Europe/Vienna";
-
-        i18n.extraLocaleSettings = {
-          LC_ADDRESS = "de_AT.UTF-8";
-          LC_IDENTIFICATION = "de_AT.UTF-8";
-          LC_MEASUREMENT = "de_AT.UTF-8";
-          LC_MONETARY = "de_AT.UTF-8";
-          LC_NAME = "de_AT.UTF-8";
-          LC_NUMERIC = "de_AT.UTF-8";
-          LC_PAPER = "de_AT.UTF-8";
-          LC_TELEPHONE = "de_AT.UTF-8";
-          LC_TIME = "de_AT.UTF-8";
-        };
 
         fonts.packages = with pkgs; [
           udev-gothic-nf

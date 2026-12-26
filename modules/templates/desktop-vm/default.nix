@@ -4,7 +4,7 @@
   ...
 }:
 {
-  den.aspects.desktop-vm = {
+  r3x.templates.desktop-vm = {
     includes = [
       r3x.roles.desktop
       r3x.base.incus-vm
@@ -41,20 +41,6 @@
       fileSystems."/".device = lib.mkForce "/dev/disk/by-partlabel/disk-main-root";
 
       fileSystems."/boot".device = lib.mkForce "/dev/disk/by-partlabel/ESP";
-
-      time.timeZone = "Europe/Vienna";
-
-      i18n.extraLocaleSettings = {
-        LC_ADDRESS = "de_AT.UTF-8";
-        LC_IDENTIFICATION = "de_AT.UTF-8";
-        LC_MEASUREMENT = "de_AT.UTF-8";
-        LC_MONETARY = "de_AT.UTF-8";
-        LC_NAME = "de_AT.UTF-8";
-        LC_NUMERIC = "de_AT.UTF-8";
-        LC_PAPER = "de_AT.UTF-8";
-        LC_TELEPHONE = "de_AT.UTF-8";
-        LC_TIME = "de_AT.UTF-8";
-      };
     };
   };
 }

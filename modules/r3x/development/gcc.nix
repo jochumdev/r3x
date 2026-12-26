@@ -4,7 +4,7 @@
 {
   r3x.development.gcc = {
     homeManager =
-      { config, pkgs, ... }:
+      { pkgs, ... }:
       {
         home.packages = with pkgs; [
           gcc

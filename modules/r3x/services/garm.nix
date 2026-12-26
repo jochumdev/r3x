@@ -33,8 +33,13 @@
         # Their age files live next to the host's SSH keys and are decrypted
         # into tmpfs; until they exist the plain files are expected under
         # /persist/etc/garm/.
-        region = config.settings.region or "home";
-        hostDir = ../../../regions + "/${region}/hosts/${config.settings.hostName}";
+        # settings.hostDir (the host's directory in the project tree) is provided
+        # by the project's host glue.
+        hostDir =
+          if config ? settings && config.settings ? hostDir && config.settings.hostDir != null then
+            config.settings.hostDir
+          else
+            throw "r3x.services.garm: settings.hostDir is not set (the host glue must provide it)";
         secretFile = name: hostDir + "/secrets/${name}.age";
         hasSecret = name: builtins.pathExists (secretFile name);
         configuredFiles = {
@@ -121,7 +126,7 @@
             options = {
               url = lib.mkOption {
                 type = lib.types.str;
-                example = "https://w2020.home.jochum.dev:8443";
+                example = "https://garm.example.com:8443";
                 description = "Incus API endpoint the runner instances are created on.";
               };
               client_certificate = lib.mkOption {

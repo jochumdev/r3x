@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  # NOTE: vaultix.settings.flake (which points vaultix at the project's flake
+  # root and per-region secret cache) is deliberately NOT set here: this aspect
+  # is published via the r3x den namespace and would close over the publisher's
+  # `self`. The project's host glue sets it instead (see r3x-home
+  # modules/hosts.nix), where `inputs.self` is the project's own flake.
   r3x.vaultix = {
     os =
       {
@@ -8,20 +13,16 @@
         ...
       }:
       let
-        regionDir =
-          if config ? settings && config.settings ? region && config.settings.region != null then
-            config.settings.region
-          else
-            "home";
-        shortHost =
-          config.settings.hostName or (lib.removePrefix "${regionDir}-" config.networking.hostName);
-        p1 = ../../regions + "/${regionDir}/hosts/${shortHost}/ssh_host_ed25519_key.pub";
-        p2 = ../../regions + "/${regionDir}/hosts/${config.networking.hostName}/ssh_host_ed25519_key.pub";
+        # Host directory inside the project tree (e.g. regions/<region>/hosts/<name>),
+        # provided by the project's host glue via settings.hostDir. Used to locate
+        # the host's public key without hardcoding a project layout in this aspect.
+        hostDir = if config ? settings && config.settings ? hostDir then config.settings.hostDir else null;
         hostPubkeyPath =
-          if builtins.pathExists p1 then
-            p1
-          else if builtins.pathExists p2 then
-            p2
+          if hostDir != null then
+            let
+              p = hostDir + "/ssh_host_ed25519_key.pub";
+            in
+            if builtins.pathExists p then p else null
           else
             null;
       in
@@ -37,13 +38,9 @@
         config = lib.mkMerge [
           (lib.mkIf config.vaultix.enable {
             services.userborn.enable = true;
-            # Provide self with outPath so Vaultix can locate the flake root and secret cache
-            vaultix.settings.flake = inputs.self // {
-              outPath = inputs.self.outPath or ../../.;
-            };
 
-            # Automatically use files/hosts/<hostname>/ssh_host_ed25519_key.pub if the file exists
-            vaultix.settings.hostPubkey = lib.mkIf (builtins.pathExists hostPubkeyPath) (
+            # Use the host's public key from its project directory if the file exists
+            vaultix.settings.hostPubkey = lib.mkIf (hostPubkeyPath != null) (
               lib.mkDefault (lib.removeSuffix "\n" (builtins.readFile hostPubkeyPath))
             );
 

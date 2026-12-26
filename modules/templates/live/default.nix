@@ -4,7 +4,7 @@
   ...
 }:
 {
-  den.aspects.live = {
+  r3x.templates.live = {
     includes = [
       r3x.roles.desktop
       r3x.nix-settings
@@ -57,14 +57,6 @@
             MaxAuthTries = 10;
           };
         };
-
-        users.users.root.openssh.authorizedKeys.keyFiles = builtins.filter builtins.pathExists (
-          map (u: ../../users + "/${u}/authorized_keys") (builtins.attrNames (builtins.readDir ../../users))
-        );
-
-        users.users.nixos.openssh.authorizedKeys.keyFiles = builtins.filter builtins.pathExists (
-          map (u: ../../users + "/${u}/authorized_keys") (builtins.attrNames (builtins.readDir ../../users))
-        );
 
         environment.systemPackages = with pkgs; [
           parted

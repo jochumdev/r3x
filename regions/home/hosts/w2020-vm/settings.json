@@ -1,9 +1,0 @@
-{
-  "template": "desktop-vm",
-  "disk": "/dev/sda",
-  "users": {
-    "r3j0": {
-      "groups": ["wheel", "networkmanager", "incus-admin"]
-    }
-  }
-}

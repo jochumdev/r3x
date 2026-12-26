@@ -30,6 +30,7 @@
           pkgs.yazi
           pkgs.zellij
           pkgs.zoxide
+          pkgs.rsync
         ];
       };
   };
