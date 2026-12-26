@@ -6,6 +6,13 @@
     includes = [ den.batteries.mutual-provider ];
   };
 
+  # Project user.classes content (homeManager) from host-scope aspect
+  # includes into every user's home, the same way nixos content lands on
+  # the host. Requires host aspect content to live in den.aspects.<name>
+  # (see modules/hosts.nix). Lets templates and host aspects include user
+  # packages directly.
+  den.schema.user.includes = [ den.batteries.host-aspects ];
+
   den.schema.hm-host.includes = [
     {
       nixos = {

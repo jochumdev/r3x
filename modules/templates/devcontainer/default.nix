@@ -14,6 +14,7 @@
       r3x.vaultix
       r3x.services.openssh
       r3x.system-tools
+      r3x.development.python
     ];
 
     nixos =

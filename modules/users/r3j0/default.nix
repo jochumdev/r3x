@@ -9,7 +9,12 @@
     ];
 
     homeManager =
-      { osConfig, lib, ... }:
+      {
+        osConfig,
+        config,
+        lib,
+        ...
+      }:
       let
         regionDir =
           if osConfig ? settings && osConfig.settings ? region && osConfig.settings.region != null then
@@ -22,6 +27,9 @@
           ../../../regions + "/${regionDir}/users/r3j0/dots/config/containers/registries.conf";
       in
       {
+        # Profile-level PATH entry (all shells, via hm-session-vars) for
+        # user-installed binaries, e.g. uv tools.
+        home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
         xdg.configFile."bat/config".source = ./dots/config/bat/config;
         xdg.configFile."containers/containers.conf" = lib.mkIf (builtins.pathExists containersConfPath) {
           source = containersConfPath;

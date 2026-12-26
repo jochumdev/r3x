@@ -157,13 +157,20 @@ let
       };
     in
     {
+      # Host aspect content lives in den.aspects.<name> (the vix layout), so
+      # den resolves the host's aspect tree by name. The entity declaration
+      # itself only carries the users. This matters for anything that
+      # re-resolves the host's `aspect` option, e.g. the host-aspects battery
+      # projecting homeManager content into users.
+      hostAspect = {
+        includes = [
+          aspect
+          settingsAspect
+        ]
+        ++ regionModules
+        ++ extraModules;
+      };
       users = hostUsers;
-      includes = [
-        aspect
-        settingsAspect
-      ]
-      ++ regionModules
-      ++ extraModules;
     };
 
   hostsAttr = builtins.listToAttrs (
@@ -191,14 +198,14 @@ let
         [ ]
     ) (builtins.attrNames hostsByName)
   );
+
+  allEntities = uniqueBareHosts // hostsAttr;
 in
 {
-  den.hosts.x86_64-linux =
-    uniqueBareHosts
-    // hostsAttr
-    // {
-      live = {
-        iso = true;
-      };
+  den.aspects = lib.mapAttrs (_: entity: entity.hostAspect) allEntities;
+  den.hosts.x86_64-linux = (lib.mapAttrs (_: entity: { users = entity.users; }) allEntities) // {
+    live = {
+      iso = true;
     };
+  };
 }
