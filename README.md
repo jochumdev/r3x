@@ -34,7 +34,7 @@ This configuration manages multi-region baremetal machines, Incus virtual machin
 │   ├── defaults.nix       # Base schema defaults and settings options
 │   ├── hosts.nix          # Dynamic host discovery and user mapping
 │   ├── r3x/               # Shared aspects: roles, desktops, disks, services
-│   ├── templates/         # Host templates: desktop, desktop-vm, devcontainer, live
+│   ├── templates/         # Host templates: desktop, desktop-vm, devcontainer, garmcontainer, live
 │   └── users/             # User aspect definitions and configurations
 ├── packages/              # Custom derivations (vaultix-manifest, vaultix-edit, vaultix-renc)
 ├── regions/               # Region-scoped hosts, settings, secrets, and identities
@@ -43,6 +43,7 @@ This configuration manages multi-region baremetal machines, Incus virtual machin
 │       ├── identities/    # Hardware-backed Age identities (YubiKey public recipients)
 │       ├── hosts/         # Host-specific settings, keys, and OpenTofu variables
 │       │   ├── dev01/     # LXC devcontainer
+│       │   ├── garm01/    # LXC container running GARM
 │       │   ├── w2020/     # Baremetal workstation
 │       │   └── w2020-vm/  # Incus desktop VM
 │       └── users/         # Regional secrets (e.g. shadow.age)
@@ -76,23 +77,29 @@ Host declarations live under `regions/<region>/hosts/<host>/`.
    }
    ```
 
+   Template specific keys are passed to the host's NixOS modules as the
+   `hostSettings` module argument, which is how configuration such as the
+   `garm` block of `garmcontainer` reaches the template.
+
 ### Available Host Templates
 
-| Template       | Role                  | Notes                                                               |
-| -------------- | --------------------- | ------------------------------------------------------------------- |
-| `desktop`      | Baremetal workstation | Btrfs, COSMIC Desktop, Niri, PipeWire, NixOS facter, YubiKey, Incus |
-| `desktop-vm`   | Incus VM Desktop      | Virtualized desktop with graphical support and system tools         |
-| `devcontainer` | Incus LXC Container   | Fast, lightweight container with developer tools and SSH            |
-| `live`         | Installation ISO      | Bootable installer with ZFS, facter, and hardware detection         |
+| Template                                                     | Role                  | Notes                                                               |
+| ------------------------------------------------------------ | --------------------- | ------------------------------------------------------------------- |
+| `desktop`                                                    | Baremetal workstation | Btrfs, COSMIC Desktop, Niri, PipeWire, NixOS facter, YubiKey, Incus |
+| `desktop-vm`                                                 | Incus VM Desktop      | Virtualized desktop with graphical support and system tools         |
+| `devcontainer`                                               | Incus LXC Container   | Fast, lightweight container with developer tools and SSH            |
+| [`garmcontainer`](modules/templates/garmcontainer/README.md) | Incus LXC Container   | GARM runner manager driving Incus runners on a remote host          |
+| `live`                                                       | Installation ISO      | Bootable installer with ZFS, facter, and hardware detection         |
 
 ### Current Hosts
 
-| Target          | Region | Host       | Template       | Platform     | Users                    |
-| --------------- | ------ | ---------- | -------------- | ------------ | ------------------------ |
-| `home-w2020`    | `home` | `w2020`    | `desktop`      | x86_64-linux | `r3j0`                   |
-| `home-w2020-vm` | `home` | `w2020-vm` | `desktop-vm`   | x86_64-linux | `r3j0`                   |
-| `home-dev01`    | `home` | `dev01`    | `devcontainer` | x86_64-linux | `r3j0`, `r3j0-2`         |
-| `live`          | —      | `live`     | `live`         | x86_64-linux | `nixos`                  |
+| Target          | Region | Host       | Template        | Platform     | Users            |
+| --------------- | ------ | ---------- | --------------- | ------------ | ---------------- |
+| `home-w2020`    | `home` | `w2020`    | `desktop`       | x86_64-linux | `r3j0`           |
+| `home-w2020-vm` | `home` | `w2020-vm` | `desktop-vm`    | x86_64-linux | `r3j0`           |
+| `home-dev01`    | `home` | `dev01`    | `devcontainer`  | x86_64-linux | `r3j0`, `r3j0-2` |
+| `home-garm01`   | `home` | `garm01`   | `garmcontainer` | x86_64-linux | `r3j0`, `r3j0-2` |
+| `live`          | —      | `live`     | `live`          | x86_64-linux | `nixos`          |
 
 ---
 

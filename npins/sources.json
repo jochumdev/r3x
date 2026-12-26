@@ -25,9 +25,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "f469c1faca3a06b9dcd07b3b48985fc556b12fde",
-      "url": "https://github.com/denful/den/archive/f469c1faca3a06b9dcd07b3b48985fc556b12fde.tar.gz",
-      "hash": "sha256-HbsX3K6bksTBkdBLQc0PEhH1O9N/HcVLPkZkqwhU6sU="
+      "revision": "614dec5e4a8633adbc248d909e771a4c097b2380",
+      "url": "https://github.com/denful/den/archive/614dec5e4a8633adbc248d909e771a4c097b2380.tar.gz",
+      "hash": "sha256-xW8PusLOCgb519vA8LCmzI5U3NS48D/7d1Yj8Zi+/hk="
     },
     "disko": {
       "type": "GitRelease",
@@ -93,9 +93,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "77fc1936850b4cf2f10275bbbbe237b445e32d55",
-      "url": "https://github.com/vikingnope/helium-browser-nix-flake/archive/77fc1936850b4cf2f10275bbbbe237b445e32d55.tar.gz",
-      "hash": "sha256-LoAUS+cHY3js9oXsEUY6C105Ky+uSOu+XAWAL8lo+Hc="
+      "revision": "4166bc4dcc5468aace6e279b5b90fe3765e204d0",
+      "url": "https://github.com/vikingnope/helium-browser-nix-flake/archive/4166bc4dcc5468aace6e279b5b90fe3765e204d0.tar.gz",
+      "hash": "sha256-JF1ecclZ4c9Ttkzw7O7Ne+NZGm2C74OaVBpD+dgXxaU="
     },
     "home-manager": {
       "type": "Git",
@@ -106,9 +106,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "b477e688fdb29844e805cc87dd2417875fbdb853",
-      "url": "https://github.com/nix-community/home-manager/archive/b477e688fdb29844e805cc87dd2417875fbdb853.tar.gz",
-      "hash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ="
+      "revision": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+      "url": "https://github.com/nix-community/home-manager/archive/b6cc56a63aff4bbf35f9b147820d3ff55a4acdce.tar.gz",
+      "hash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4="
     },
     "import-tree": {
       "type": "Git",
@@ -132,9 +132,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "8b44a868d76dad6f757029e918541b3803a3539d",
-      "url": "https://github.com/nix-community/nix-index-database/archive/8b44a868d76dad6f757029e918541b3803a3539d.tar.gz",
-      "hash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk="
+      "revision": "4894db370ace3c3b695b176365a012301beff053",
+      "url": "https://github.com/nix-community/nix-index-database/archive/4894db370ace3c3b695b176365a012301beff053.tar.gz",
+      "hash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A="
     },
     "nixos-facter-modules": {
       "type": "Git",
@@ -158,9 +158,9 @@
       },
       "branch": "nixpkgs-unstable",
       "submodules": false,
-      "revision": "9166c1c574e359658c018c4a8a852ded7e553a18",
-      "url": "https://github.com/nixos/nixpkgs/archive/9166c1c574e359658c018c4a8a852ded7e553a18.tar.gz",
-      "hash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw="
+      "revision": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
+      "url": "https://github.com/nixos/nixpkgs/archive/c6886d43ba48ee635b6fdd0959ce725b4d72efd2.tar.gz",
+      "hash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M="
     },
     "pre-commit-hooks": {
       "type": "Git",
@@ -171,9 +171,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-      "url": "https://github.com/cachix/git-hooks.nix/archive/26f3f17f0d64137a569aa30ad953a59ab6662be2.tar.gz",
-      "hash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk="
+      "revision": "98ad280009bf252197b1ea9f47830b1792c48659",
+      "url": "https://github.com/cachix/git-hooks.nix/archive/98ad280009bf252197b1ea9f47830b1792c48659.tar.gz",
+      "hash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM="
     },
     "treefmt-nix": {
       "type": "Git",
@@ -184,9 +184,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
-      "url": "https://github.com/numtide/treefmt-nix/archive/6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf.tar.gz",
-      "hash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0="
+      "revision": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+      "url": "https://github.com/numtide/treefmt-nix/archive/a6b1779a5e91ce6f4533c1dba3317c5f2d71510a.tar.gz",
+      "hash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s="
     },
     "vaultix": {
       "type": "Git",
@@ -197,9 +197,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "20ce4fc864fa01f519741ff9c13baf17a76013ba",
-      "url": "https://github.com/milieuim/vaultix/archive/20ce4fc864fa01f519741ff9c13baf17a76013ba.tar.gz",
-      "hash": "sha256-iVj968Hn/1rdQtPQjTFHwo98644CDibLfSSlV3j0Z1U="
+      "revision": "d502151ecd94370efe70190d888b8c593a3c833b",
+      "url": "https://github.com/milieuim/vaultix/archive/d502151ecd94370efe70190d888b8c593a3c833b.tar.gz",
+      "hash": "sha256-4k7iLW6U8MqARDHB1jB3sTL++7+ECdwLxxr7ccDhcJI="
     },
     "with-inputs": {
       "type": "Git",

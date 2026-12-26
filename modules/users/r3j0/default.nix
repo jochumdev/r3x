@@ -18,11 +18,16 @@
             "home";
         containersConfPath =
           ../../../regions + "/${regionDir}/users/r3j0/dots/config/containers/containers.conf";
+        registriesConfPath =
+          ../../../regions + "/${regionDir}/users/r3j0/dots/config/containers/registries.conf";
       in
       {
         xdg.configFile."bat/config".source = ./dots/config/bat/config;
         xdg.configFile."containers/containers.conf" = lib.mkIf (builtins.pathExists containersConfPath) {
           source = containersConfPath;
+        };
+        xdg.configFile."containers/registries.conf" = lib.mkIf (builtins.pathExists registriesConfPath) {
+          source = registriesConfPath;
         };
         programs.ssh = {
           enable = true;

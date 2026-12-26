@@ -111,6 +111,11 @@ let
       settingsAspect = {
         nixos = {
           config = {
+            # Merged region/host settings.json, for template specific keys.
+            # Kept out of the options below so no list of known keys needs
+            # maintaining.
+            _module.args.hostSettings = settings;
+
             networking.hostName = lib.mkForce name;
             networking.domain = lib.mkDefault settings.domain;
             users.users = lib.mapAttrs (

@@ -44,6 +44,7 @@
       };
 
     user = {
+      linger = true;
       openssh.authorizedKeys.keyFiles = [
         ./authorized_keys
       ];

@@ -19,6 +19,8 @@
       r3x.yubikey
       r3x.pbs-client
       r3x.system-tools
+      r3x.containers.podman
+      r3x.services.incus
     ];
 
     nixos = {
