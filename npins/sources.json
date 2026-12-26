@@ -158,9 +158,9 @@
       },
       "branch": "nixpkgs-unstable",
       "submodules": false,
-      "revision": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
-      "url": "https://github.com/nixos/nixpkgs/archive/c6886d43ba48ee635b6fdd0959ce725b4d72efd2.tar.gz",
-      "hash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M="
+      "revision": "9166c1c574e359658c018c4a8a852ded7e553a18",
+      "url": "https://github.com/nixos/nixpkgs/archive/9166c1c574e359658c018c4a8a852ded7e553a18.tar.gz",
+      "hash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw="
     },
     "pre-commit-hooks": {
       "type": "Git",
