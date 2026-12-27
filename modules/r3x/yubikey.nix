@@ -23,11 +23,22 @@
                 config.settings.users
               else if config ? settings && config.settings ? user && builtins.isList config.settings.user then
                 config.settings.user
+              else if usersDir != null then
+                builtins.attrNames (builtins.readDir usersDir)
               else
-                builtins.attrNames (builtins.readDir ../users);
-            userFiles = builtins.filter builtins.pathExists (
-              map (u: ../users + "/${u}/u2f_mappings") activeUsers
-            );
+                [ ];
+            # Project-provided users directory (glue contract, like
+            # settings.hostDir): holds <user>/u2f_mappings. Framework aspects
+            # must not reference project files by relative path — in the
+            # split repo layout ../users would point inside the framework
+            # repo, silently dropping every mapping file.
+            usersDir =
+              if config ? settings && config.settings ? usersDir then config.settings.usersDir else null;
+            userFiles =
+              if usersDir == null then
+                [ ]
+              else
+                builtins.filter builtins.pathExists (map (u: usersDir + "/${u}/u2f_mappings") activeUsers);
             u2fSource =
               if userFiles == [ ] then
                 null

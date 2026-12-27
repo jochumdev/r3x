@@ -43,7 +43,7 @@ pkgs.writeShellScriptBin "vaultix-edit" ''
     echo "       echo \"secret\" | vaultix-edit <file>" >&2
     echo "       vaultix-edit          # interactive file selection" >&2
     echo "" >&2
-    echo "<file> is a path relative to the flake root (e.g. region/users/r3j0/secrets/shadow.age)" >&2
+    echo "<file> is a path relative to the flake root (e.g. region/users/<user>/secrets/shadow.age)" >&2
     echo "or a bare file name searched under the region directory." >&2
     exit "''${1:-1}"
   }

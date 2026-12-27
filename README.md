@@ -27,9 +27,9 @@ r3x is a **standard flake**: inputs are declared in `flake.nix` and pinned by `f
 
 ## What's published (flake output `denful.r3x`)
 
-- **Aspects**: `everywhere`, `base`, `roles`, `disks`, `graphical`, `services`, `containers`, `development`, `virtualization`, `vaultix`, `yubikey`, `nix-settings`, `nix-index`, `nix-registry`, `system-tools`, `cli-tools`, `browser`, `fish`, `games`, `mail`, `pbs-client`, `all-firmware`, `dark-theme`, `kvm-amd`, `hasRole`/`withoutRole` helpers, …
-- **Host templates**: `r3x.templates.{desktop, desktop-vm, devcontainer, garmcontainer, live}`
-- **Library** (flake output `lib`): `hostsBySystem`, `mkVaultixTools` (see below)
+- **Aspects**: `everywhere`, `base`, `roles`, `disks`, `graphical`, `services`, `containers`, `development`, `virtualization`, `vaultix`, `yubikey`, `nix-settings`, `nix-index`, `nix-registry`, `system-tools`, `cli-tools`, `browser`, `fish`, `games`, `mail`, `pbs-client`, `all-firmware`, `dark-theme`, `kvm-amd`, …
+- **Host templates** (also under `denful.r3x`): `r3x.templates.{desktop, desktop-vm, devcontainer, garmcontainer, live}`
+- **Library** (flake output `lib`): `hostsBySystem`, `hasRole`/`withoutRole` policy helpers, `mkVaultixTools` (see below). Helpers live in `lib`, not the namespace: den's namespace import strips `__functor` from imported values and re-normalizes attrsets into aspects, which breaks functor-valued helpers for consuming projects.
 
 ## Inputs
 
@@ -42,6 +42,7 @@ Inputs are declared in `flake.nix` (den, nixpkgs, flake-parts, import-tree, home
 Published aspects deliberately avoid closing over the publisher's `self`. Projects must provide:
 
 - **`settings.hostDir`** (path): the host's directory in the project tree (e.g. `region/hosts/<name>` in r3x-home). Used by `r3x.vaultix` (host pubkey), `r3x.services.garm` (secret `.age` files), and `r3x.templates.desktop` (`settings/facter.json`).
+- **`settings.usersDir`** (path): the project's users directory holding per-user files (e.g. `modules/users` in r3x-home). Used by `r3x.yubikey` to locate `<user>/u2f_mappings` for `/etc/u2f_mappings`. Framework aspects must never reference project files by relative path — in the split layout those paths dangle inside the framework repo and silently drop files.
 - **`settings.vaultixCache`** (string, optional): override for the vaultix cache path (r3x-home defaults to `./region/secrets/cache`, relative to the flake root).
 - **`vaultix.settings.flake`**: set in *project glue*, where `inputs.self` is the project's own flake:
 

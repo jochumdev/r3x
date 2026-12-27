@@ -32,7 +32,7 @@
         ...
       }:
       let
-        # Host directory inside the project tree (e.g. regions/<region>/hosts/<name>),
+        # Host directory inside the project tree (e.g. region/hosts/<name>),
         # provided by the project's host glue via settings.hostDir.
         hostDir = if config ? settings && config.settings ? hostDir then config.settings.hostDir else null;
         facterPath =
