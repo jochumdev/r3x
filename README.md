@@ -2,13 +2,13 @@
 
 Reusable, project-agnostic NixOS framework built on [Den](https://github.com/denful/den) / [Dendritic](https://dendritic.oeiuwq.com) + flake-parts, with hardware-backed secret management via [Vaultix](https://github.com/milieuim/vaultix).
 
-**r3x contains no project data** — no hosts, users, secrets, identities, or regions. Project repos (e.g. [r3x-home](../r3x-home)) consume r3x as a flake input and import its published den namespace; all project-specific data and glue lives in the project repo.
+**r3x contains no project data** — no hosts, users, secrets, identities, or regions. Project repos (e.g. [r3x-home](https://github.com/jochumdev/r3x-home)) consume r3x as a flake input and import its published den namespace; all project-specific data and glue lives in the project repo.
 
 r3x is a **standard flake**: inputs are declared in `flake.nix` and pinned by `flake.lock`.
 
 ## Consuming r3x from a project repo
 
-1. **Add r3x as a flake input** (`github:…`, `git+https://…`, or a local `path:`). With the npins/with-inputs setup used by r3x-home, r3x's *declared* inputs are resolved **from the consumer's own pins by name** — see [r3x-home/follows.nix](../r3x-home/follows.nix) for a dual-mode setup (live sibling checkout in impure `--file` mode, npins pin in pure flake mode). Plain flake consumers get r3x's `flake.lock` pins transitively as usual.
+1. **Add r3x as a flake input** (`github:…`, `git+https://…`, or a local `path:`). With the npins/with-inputs setup used by r3x-home, r3x's _declared_ inputs are resolved **from the consumer's own pins by name** — see [r3x-home/follows.nix](https://github.com/jochumdev/r3x-home/tree/follows.nix) for a dual-mode setup (live sibling checkout in impure `--file` mode, npins pin in pure flake mode). Plain flake consumers get r3x's `flake.lock` pins transitively as usual.
 2. **Import the published namespace** in your den module:
 
    ```nix
@@ -35,7 +35,7 @@ r3x is a **standard flake**: inputs are declared in `flake.nix` and pinned by `f
 
 Inputs are declared in `flake.nix` (den, nixpkgs, flake-parts, import-tree, home-manager, vaultix, disko, helium, flake-utils, systems, nix-index-database, nixos-facter-modules, treefmt-nix) and pinned by `flake.lock`. Consumers using with-inputs resolve them **from their own pin set by name** — every declared input name must exist in the consumer's inputs (r3x-home's npins provides all of them).
 
-`impermanence` is intentionally *not* declared: oddlama/impermanence is not a flake, and `r3x.disks.impermanence` (which references `inputs.impermanence`) is unused by all current hosts. Projects wanting that aspect must provide the input themselves.
+`impermanence` is intentionally _not_ declared: oddlama/impermanence is not a flake, and `r3x.disks.impermanence` (which references `inputs.impermanence`) is unused by all current hosts. Projects wanting that aspect must provide the input themselves.
 
 ## Project glue contract
 
@@ -44,7 +44,7 @@ Published aspects deliberately avoid closing over the publisher's `self`. Projec
 - **`settings.hostDir`** (path): the host's directory in the project tree (e.g. `region/hosts/<name>` in r3x-home). Used by `r3x.vaultix` (host pubkey), `r3x.services.garm` (secret `.age` files), and `r3x.templates.desktop` (`settings/facter.json`).
 - **`settings.usersDir`** (path): the project's users directory holding per-user files (e.g. `modules/users` in r3x-home). Used by `r3x.yubikey` to locate `<user>/u2f_mappings` for `/etc/u2f_mappings`. Framework aspects must never reference project files by relative path — in the split layout those paths dangle inside the framework repo and silently drop files.
 - **`settings.vaultixCache`** (string, optional): override for the vaultix cache path (r3x-home defaults to `./region/secrets/cache`, relative to the flake root).
-- **`vaultix.settings.flake`**: set in *project glue*, where `inputs.self` is the project's own flake:
+- **`vaultix.settings.flake`**: set in _project glue_, where `inputs.self` is the project's own flake:
 
   ```nix
   vaultix.settings.flake = inputs.self // {
@@ -55,7 +55,7 @@ Published aspects deliberately avoid closing over the publisher's `self`. Projec
   };
   ```
 
-See [r3x-home/modules/hosts.nix](../r3x-home/modules/hosts.nix) for a complete reference implementation (single-region `region/` discovery, settings.json merging, user mapping, `settings.*` option declarations, live ISO host).
+See [r3x-home/modules/hosts.nix](https://github.com/jochumdev/r3x-home/tree/modules/hosts.nix) for a complete reference implementation (single-region `region/` discovery, settings.json merging, user mapping, `settings.*` option declarations, live ISO host).
 
 ## Vaultix tooling (`lib.mkVaultixTools`)
 
