@@ -8,7 +8,7 @@ r3x is a **standard flake**: inputs are declared in `flake.nix` and pinned by `f
 
 ## Consuming r3x from a project repo
 
-1. **Add r3x as a flake input** (`github:…`, `git+https://…`, or a local `path:`). With the npins/with-inputs setup used by r3x-home, r3x's _declared_ inputs are resolved **from the consumer's own pins by name** — see [r3x-home/follows.nix](https://github.com/jochumdev/r3x-home/tree/follows.nix) for a dual-mode setup (live sibling checkout in impure `--file` mode, npins pin in pure flake mode). Plain flake consumers get r3x's `flake.lock` pins transitively as usual.
+1. **Add r3x as a flake input** (`github:…`, `git+https://…`, or a local `path:`). With the npins/with-inputs setup used by r3x-home, r3x's _declared_ inputs are resolved **from the consumer's own pins by name** — see [r3x-home/follows.nix](https://github.com/jochumdev/r3x-home/blob/main/follows.nix) for a dual-mode setup (live sibling checkout in impure `--file` mode, npins pin in pure flake mode). Plain flake consumers get r3x's `flake.lock` pins transitively as usual.
 2. **Import the published namespace** in your den module:
 
    ```nix
@@ -55,7 +55,7 @@ Published aspects deliberately avoid closing over the publisher's `self`. Projec
   };
   ```
 
-See [r3x-home/modules/hosts.nix](https://github.com/jochumdev/r3x-home/tree/modules/hosts.nix) for a complete reference implementation (single-region `region/` discovery, settings.json merging, user mapping, `settings.*` option declarations, live ISO host).
+See [r3x-home/modules/hosts.nix](https://github.com/jochumdev/r3x-home/blob/main/modules/hosts.nix) for a complete reference implementation (single-region `region/` discovery, settings.json merging, user mapping, `settings.*` option declarations, live ISO host).
 
 ## Vaultix tooling (`lib.mkVaultixTools`)
 
