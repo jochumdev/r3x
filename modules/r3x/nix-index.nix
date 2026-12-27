@@ -1,7 +1,5 @@
 { inputs, ... }:
 {
-  flake-file.inputs.nix-index-database.url = "github:nix-community/nix-index-database";
-
   r3x.nix-index.homeManager = {
     imports = [
       inputs.nix-index-database.homeModules.nix-index

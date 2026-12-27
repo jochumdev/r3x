@@ -1,7 +1,5 @@
 { ... }:
 {
-  flake-file.inputs.helium.url = "github:vikingnope/helium-browser-nix-flake";
-
   r3x.browser = {
     provides.to-hosts.nixos =
       { pkgs, ... }:

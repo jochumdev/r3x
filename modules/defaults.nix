@@ -23,11 +23,6 @@
   ];
 
   den.default = {
-    settings.region = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-    };
-
     settings.users = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];

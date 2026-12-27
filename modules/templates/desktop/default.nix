@@ -5,8 +5,6 @@
   ...
 }:
 {
-  flake-file.inputs.nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
-
   r3x.templates.desktop = {
     includes = [
       r3x.roles.desktop
