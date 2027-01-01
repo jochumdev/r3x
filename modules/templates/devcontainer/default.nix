@@ -15,6 +15,7 @@
       r3x.services.openssh
       r3x.system-tools
       r3x.development.python
+      r3x.development.nodejs
     ];
 
     nixos =
